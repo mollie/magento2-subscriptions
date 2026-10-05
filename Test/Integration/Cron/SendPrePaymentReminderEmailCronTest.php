@@ -174,8 +174,8 @@ class SendPrePaymentReminderEmailCronTest extends IntegrationTestCase
         $model = $this->objectManager->create(SubscriptionToProductInterface::class);
         $model->setNextPaymentDate($date->format('Y-m-d'));
 
-        $model->setCustomerId(1);
-        $model->setSubscriptionId(1);
+        $model->setCustomerId('1');
+        $model->setSubscriptionId('1');
         $model->setProductId(1);
 
         if ($lastReminderDate) {

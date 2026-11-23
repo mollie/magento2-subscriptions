@@ -16,6 +16,8 @@ use Mollie\Subscriptions\Service\Mollie\MollieSubscriptionApi;
 
 class Cancel extends Action
 {
+    public const ADMIN_RESOURCE = 'Mollie_Subscriptions::cancel_subscription';
+
     public function __construct(
         Action\Context $context,
         private readonly Config $config,

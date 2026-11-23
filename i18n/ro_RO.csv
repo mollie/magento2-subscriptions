@@ -137,3 +137,6 @@
 "Customer Name","Nume client"
 "Next Payment at","Următoarea plată la"
 "Pre-Payment Reminder","Memento pre-plată"
+"Update the price of Mollie subscriptions","Actualizează prețul abonamentelor Mollie"
+"Cancel Mollie subscriptions","Anulează abonamentele Mollie"
+"Delete emails sent by Mollie subscriptions","Șterge e-mailurile trimise de abonamentele Mollie"

@@ -137,3 +137,6 @@ Version,Version
 "Customer Name","Customer Name"
 "Next Payment at","Next Payment at"
 "Pre-Payment Reminder","Pre-Payment Reminder"
+"Update the price of Mollie subscriptions","Update the price of Mollie subscriptions"
+"Cancel Mollie subscriptions","Cancel Mollie subscriptions"
+"Delete emails sent by Mollie subscriptions","Delete emails sent by Mollie subscriptions"

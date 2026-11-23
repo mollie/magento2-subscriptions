@@ -139,3 +139,6 @@ Version,Version
 "Customer Name","Kundenname"
 "Next Payment at","Nächste Zahlung am"
 "Pre-Payment Reminder","Vorauszahlungserinnerung"
+"Update the price of Mollie subscriptions","Preis von Mollie-Abonnements ändern"
+"Cancel Mollie subscriptions","Mollie-Abonnements kündigen"
+"Delete emails sent by Mollie subscriptions","Von Mollie-Abonnements gesendete E-Mails löschen"

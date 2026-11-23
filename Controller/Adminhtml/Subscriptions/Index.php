@@ -14,6 +14,8 @@ use Magento\Framework\View\Result\PageFactory;
 
 class Index extends Action
 {
+    public const ADMIN_RESOURCE = 'Mollie_Subscriptions::view_subscriptions';
+
     public function __construct(
         Action\Context $context,
         private readonly PageFactory $pageFactory

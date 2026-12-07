@@ -7,23 +7,26 @@ declare(strict_types=1);
 
 namespace Mollie\Subscriptions\Controller\Adminhtml\Subscriptions;
 
+use Magento\Backend\App\Action;
 use Magento\Framework\App\Action\HttpGetActionInterface;
-use Magento\Framework\App\RequestInterface;
 use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\View\Result\PageFactory;
 
-class UpdatePrice implements HttpGetActionInterface
+class UpdatePrice extends Action implements HttpGetActionInterface
 {
+    public const ADMIN_RESOURCE = 'Mollie_Subscriptions::update_subscription_price';
+
     public function __construct(
-        private readonly RequestInterface $request,
+        Action\Context $context,
         private readonly PageFactory $pageFactory
     ) {
+        parent::__construct($context);
     }
 
     public function execute()
     {
-        $customerId = $this->request->getParam('customer_id');
-        $subscriptionId = $this->request->getParam('subscription_id');
+        $customerId = $this->getRequest()->getParam('customer_id');
+        $subscriptionId = $this->getRequest()->getParam('subscription_id');
 
         if (!$customerId || !$subscriptionId) {
             throw new LocalizedException(__('Customer ID and subscription ID are required.'));

@@ -13,6 +13,8 @@ use Magento\Framework\View\Result\PageFactory;
 
 class Overview extends Action
 {
+    public const ADMIN_RESOURCE = 'Mollie_Subscriptions::sent_email_overview';
+
     public function __construct(
         Action\Context $context,
         private readonly PageFactory $pageFactory

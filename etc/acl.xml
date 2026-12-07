@@ -18,8 +18,13 @@
                     </resource>
                 </resource>
                 <resource id="Magento_Sales::sales">
-                    <resource id="Mollie_Subscriptions::view_subscriptions" title="View active Mollie subscriptions" translate="title" />
-                    <resource id="Mollie_Subscriptions::sent_email_overview" title="View emails sent by Mollie subscriptions" translate="title" />
+                    <resource id="Mollie_Subscriptions::view_subscriptions" title="View active Mollie subscriptions" translate="title">
+                        <resource id="Mollie_Subscriptions::update_subscription_price" title="Update the price of Mollie subscriptions" translate="title" />
+                        <resource id="Mollie_Subscriptions::cancel_subscription" title="Cancel Mollie subscriptions" translate="title" />
+                    </resource>
+                    <resource id="Mollie_Subscriptions::sent_email_overview" title="View emails sent by Mollie subscriptions" translate="title">
+                        <resource id="Mollie_Subscriptions::sent_email_delete" title="Delete emails sent by Mollie subscriptions" translate="title" />
+                    </resource>
                 </resource>
             </resource>
         </resources>

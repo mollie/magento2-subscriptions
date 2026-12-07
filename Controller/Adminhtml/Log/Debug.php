@@ -26,6 +26,7 @@ use Mollie\Subscriptions\Config;
  */
 class Debug extends Action
 {
+    public const ADMIN_RESOURCE = 'Mollie_Subscriptions::config';
 
     /**
      * Debug log file path pattern

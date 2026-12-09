@@ -162,6 +162,33 @@ class WebhookTest extends ControllerTestCase
      * @magentoDataFixture Magento/Catalog/_files/product_simple.php
      * @magentoConfigFixture default_store mollie_subscriptions/general/shipping_method flatrate_flatrate
      */
+    public function testPlacesOrderFromTransactionWhenTheLocalSubscriptionRecordIsMissing(): void
+    {
+        $transactionId = 'tr_testtransaction';
+
+        $this->createMollieCustomer();
+
+        $this->mockSubscriptionApiClient();
+        $this->mockGetOrderIdsByTransactionId();
+
+        $ordersCount = count($this->getOrderIdsByTransactionId($transactionId));
+
+        $mollieMock = $this->createMock(Mollie::class);
+        $mollieMock->method('processTransactionForOrder');
+        $this->_objectManager->addSharedInstance($mollieMock, Mollie::class);
+
+        $this->dispatch('mollie-subscriptions/api/webhook?id=' . $transactionId);
+        $this->assertEquals(200, $this->getResponse()->getStatusCode());
+
+        $orders = $this->getOrderIdsByTransactionId($transactionId);
+        $this->assertSame($ordersCount + 1, count($orders));
+    }
+
+    /**
+     * @magentoDataFixture Magento/Customer/_files/customer_with_addresses.php
+     * @magentoDataFixture Magento/Catalog/_files/product_simple.php
+     * @magentoConfigFixture default_store mollie_subscriptions/general/shipping_method flatrate_flatrate
+     */
     public function testUpdatesNextPaymentDate(): void
     {
         $transactionId = 'tr_testtransaction';
@@ -254,6 +281,13 @@ class WebhookTest extends ControllerTestCase
 
     private function mockSubscriptionApi(string $sku = 'simple', ?string $parentSku = null): void
     {
+        $this->mockSubscriptionApiClient($sku, $parentSku);
+
+        $this->createSubscriptionDatabaseRecord();
+    }
+
+    private function mockSubscriptionApiClient(string $sku = 'simple', ?string $parentSku = null): void
+    {
         $subscription = [
             'id' => 'sub_testsubscription',
             'nextPaymentDate' => '2016-11-19',
@@ -281,7 +315,5 @@ class WebhookTest extends ControllerTestCase
         $fakeMollieApiClient = $this->_objectManager->get(MollieSubscriptionApiFake::class);
         $fakeMollieApiClient->setInstance($client);
         $this->_objectManager->addSharedInstance($fakeMollieApiClient, MollieSubscriptionApi::class);
-
-        $this->createSubscriptionDatabaseRecord();
     }
 }

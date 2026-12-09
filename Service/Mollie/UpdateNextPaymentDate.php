@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Mollie\Subscriptions\Service\Mollie;
 
+use Magento\Framework\Exception\NoSuchEntityException;
 use Mollie\Api\Resources\Subscription;
 use Mollie\Subscriptions\Api\SubscriptionToProductRepositoryInterface;
 
@@ -24,7 +25,12 @@ class UpdateNextPaymentDate
             return;
         }
 
-        $row = $this->subscriptionToProductRepository->getBySubscriptionId($subscription->id);
+        try {
+            $row = $this->subscriptionToProductRepository->getBySubscriptionId($subscription->id);
+        } catch (NoSuchEntityException $exception) {
+            return;
+        }
+
         $row->setNextPaymentDate($subscription->nextPaymentDate);
         $this->subscriptionToProductRepository->save($row);
     }

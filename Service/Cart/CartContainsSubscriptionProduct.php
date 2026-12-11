@@ -35,7 +35,7 @@ class CartContainsSubscriptionProduct
         return false;
     }
 
-    private function itemIsSubscription(CartItemInterface $item): bool
+    public function itemIsSubscription(CartItemInterface $item): bool
     {
         if (!$item->getProduct()->getData('mollie_subscription_product')) {
             return false;

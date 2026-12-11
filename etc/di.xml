@@ -191,6 +191,10 @@
         <plugin name="mollie_subscriptions_check_for_duplicates_in_cart" type="Mollie\Subscriptions\Plugin\Checkout\Model\PreventDuplicateSubscriptionProductsInCart" />
     </type>
 
+    <type name="Magento\Sales\Model\Reorder\Reorder">
+        <plugin name="mollie_subscriptions_prevent_duplicate_subscriptions_on_reorder" type="Mollie\Subscriptions\Plugin\Sales\Model\Reorder\PreventDuplicateSubscriptionsOnReorder" />
+    </type>
+
     <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
         <arguments>
             <argument name="collections" xsi:type="array">

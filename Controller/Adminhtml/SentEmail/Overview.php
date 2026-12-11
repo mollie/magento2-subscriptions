@@ -13,6 +13,8 @@ use Magento\Framework\View\Result\PageFactory;
 
 class Overview extends Action
 {
+    public const ADMIN_RESOURCE = 'Mollie_Subscriptions::sent_email_overview';
+
     public function __construct(
         Action\Context $context,
         private readonly PageFactory $pageFactory
@@ -23,7 +25,7 @@ class Overview extends Action
     public function execute()
     {
         $page = $this->pageFactory->create();
-        $page->setActiveMenu('Mollie_Subscriptions::reminder_overview');
+        $page->setActiveMenu('Mollie_Subscriptions::sent_email_overview');
         $page->getConfig()->getTitle()->prepend(__('Sent Subscription Emails'));
 
         return $page;

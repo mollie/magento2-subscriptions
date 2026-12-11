@@ -24,6 +24,8 @@ use Mollie\Subscriptions\Config;
  */
 class Changelog extends Action
 {
+    public const ADMIN_RESOURCE = 'Mollie_Subscriptions::config';
+
     public function __construct(
         Action\Context $context,
         private readonly JsonFactory $resultJsonFactory,

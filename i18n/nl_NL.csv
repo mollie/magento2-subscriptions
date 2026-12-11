@@ -138,3 +138,6 @@ Version,Versie
 "Customer Name","Klantnaam"
 "Next Payment at","Volgende betaling op"
 "Pre-Payment Reminder","Herinnering voorafgaande betaling"
+"Update the price of Mollie subscriptions","Prijs van Mollie-abonnementen aanpassen"
+"Cancel Mollie subscriptions","Mollie-abonnementen annuleren"
+"Delete emails sent by Mollie subscriptions","E-mails verzonden door Mollie-abonnementen verwijderen"

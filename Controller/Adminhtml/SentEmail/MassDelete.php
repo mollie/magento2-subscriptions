@@ -18,7 +18,7 @@ use Magento\Ui\Component\MassAction\Filter;
 
 class MassDelete extends Action implements HttpPostActionInterface
 {
-    const ADMIN_RESOURCE = 'Mollie_Subscriptions::SentEmail_delete';
+    public const ADMIN_RESOURCE = 'Mollie_Subscriptions::sent_email_delete';
 
     public function __construct(
         Context $context,

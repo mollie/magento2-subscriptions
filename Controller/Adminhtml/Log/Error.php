@@ -26,6 +26,7 @@ use Mollie\Subscriptions\Config;
  */
 class Error extends Action
 {
+    public const ADMIN_RESOURCE = 'Mollie_Subscriptions::config';
 
     /**
      * Error log file path pattern

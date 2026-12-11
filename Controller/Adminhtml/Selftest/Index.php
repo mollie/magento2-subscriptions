@@ -19,6 +19,8 @@ use Mollie\Subscriptions\Api\Selftest\RepositoryInterface as SelftestRepository;
  */
 class Index extends Action
 {
+    public const ADMIN_RESOURCE = 'Mollie_Subscriptions::config';
+
     public function __construct(
         Action\Context $context,
         private readonly JsonFactory $resultJsonFactory,

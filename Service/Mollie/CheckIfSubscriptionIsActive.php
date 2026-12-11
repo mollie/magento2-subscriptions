@@ -35,12 +35,15 @@ class CheckIfSubscriptionIsActive
             return false;
         }
 
-        if (!$subscription->isActive()) {
-            $this->markAsInactive($subscriptionModel);
-            return false;
+        if ($subscription->isActive()) {
+            return true;
         }
 
-        return true;
+        if ($subscription->isCanceled() || $subscription->isCompleted()) {
+            $this->markAsInactive($subscriptionModel);
+        }
+
+        return false;
     }
 
     public function markAsInactive(SubscriptionToProductInterface $subscriptionModel): void
